@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creatine and the brain</title>
+<meta name="claude:search" content="An interactive companion to a short talk on creatine beyond muscle. Visitors answer five predict-then-reveal questions about memory, sleep loss and depression, then pick their own situation to see a rough evidence meter and safety flags. Looks like a quiz app with a score and a gauge, and links to the full study list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one phone-width column, three stacked stages: guess, check yourself, read the studies. */
+:root{--bg:#f4f6fb;--surface:#ffffff;--ink:#14213d;--muted:#5b6784;--line:#d9dfec;--accent:#2f4bff;--accent-ink:#ffffff;--good:#157a4b;--good-bg:#e0f4ea;--bad:#b3261e;--bad-bg:#fbe5e3;--warn:#8a5a00;--warn-bg:#fff1d1;--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--surface:#172038;--ink:#eaf0ff;--muted:#a3afcf;--line:#2a3558;--accent:#8ea2ff;--accent-ink:#0e1424;--good:#6fdca4;--good-bg:#12382a;--bad:#ff9a92;--bad-bg:#43191a;--warn:#ffd36e;--warn-bg:#3d2f0c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1424;--surface:#172038;--ink:#eaf0ff;--muted:#a3afcf;--line:#2a3558;--accent:#8ea2ff;--accent-ink:#0e1424;--good:#6fdca4;--good-bg:#12382a;--bad:#ff9a92;--bad-bg:#43191a;--warn:#ffd36e;--warn-bg:#3d2f0c;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body);padding:20px 16px 56px}
+main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<style>
+header p.kicker{margin:0 0 8px;font-weight:600;color:var(--accent);letter-spacing:.04em;font-size:14px;text-transform:uppercase}
+header h1{font-size:clamp(32px,9vw,46px);font-weight:800}
+header p.lead{margin:12px 0 0;color:var(--muted)}
+</style>
+<p class="kicker">Creatine, beyond muscle</p>
+<h1>Guess first. Then see what the studies say.</h1>
+<p class="lead">Five quick questions, then check your own situation. Creatine for the brain is early, hopeful and not proven, which is what makes it worth watching.</p>
+</header>
+
+<section id="basics" aria-label="What is creatine">
+<style>
+#basics details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+#basics summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:20px;padding:16px 0;min-height:48px}
+#basics ul{margin:0 0 8px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+#basics .links{display:flex;flex-direction:column;gap:6px;padding:4px 0 18px;font-weight:600}
+</style>
+<details>
+<summary>New to creatine? Start here</summary>
+<ul>
+<li>It is a natural compound your body makes in the liver, kidneys and pancreas. You also get it from red meat and seafood, and about half of what you need comes from food.</li>
+<li>About 95% of it sits in muscle, with a little in the brain. It helps rebuild ATP, the energy cells spend in quick bursts.</li>
+<li><strong>Why it is so cool:</strong> the other 5% lives in the brain and other tissues, and the brain is very energy-hungry. That small share is exactly where the new research is looking.</li>
+<li>Supplements are usually creatine monohydrate, a powder or capsules.</li>
+<li>It is best proven for muscle. With strength training it improves strength and lean mass, and large reviews call it safe and well tolerated in healthy people.</li>
+<li>Controlled trials do not find kidney harm in healthy people. It can raise a blood marker called creatinine, which is a by-product and not a sign of damage on its own.</li>
+</ul>
+<div class="links">
+<a href="https://pubmed.ncbi.nlm.nih.gov/28615996/" target="_blank" rel="noopener">Sports nutrition position statement (2017)</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/41199218/" target="_blank" rel="noopener">Kidney function review (2025)</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/39519498/" target="_blank" rel="noopener">Strength and training meta-analysis (2024)</a>
+</div>
+</details>
+</section>
+
+<section id="quiz" aria-labelledby="quiz-h">
+<style>
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:10px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+#qtext{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.25;margin:0 0 14px;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:10px;padding:0;margin:0;list-style:none}
+.opt{width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.why{margin-top:14px;padding:14px;border-radius:12px;background:var(--bg);border-left:4px solid var(--accent)}
+.why p{margin:0 0 8px}
+.why a{font-weight:600}
+.next{margin-top:14px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:12px 20px;font-weight:600;min-height:48px}
+.score{font-family:var(--display);font-size:44px;font-weight:800;margin:4px 0}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:12px;padding:10px 16px;margin-top:10px;min-height:44px}
+</style>
+<h2 id="quiz-h" style="font-size:26px;margin-bottom:12px">1. Make your guess</h2>
+<div class="card" id="qcard"></div>
+</section>
+
+<section id="me" aria-labelledby="me-h">
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 8px}
+.meter i{height:14px;border-radius:4px;background:var(--line)}
+.meter i.on{background:var(--accent)}
+.mhead{font-family:var(--display);font-weight:600;font-size:20px;margin:0}
+.mtext{margin:6px 0 0;color:var(--muted)}
+.flags{display:flex;flex-direction:column;gap:6px;margin:12px 0 0}
+.flags label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;min-height:44px}
+.flags input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent)}
+.alert{margin-top:12px;padding:14px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-weight:600}
+.small{font-size:14px;color:var(--muted)}
+.slist{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+</style>
+<h2 id="me-h" style="font-size:26px;margin-bottom:12px">2. Check your own situation</h2>
+<div class="card">
+<p style="margin:0">Pick what fits you best. The meter is a rough guide to how strong the evidence is for that situation.</p>
+<div class="chips" id="chips" role="group" aria-label="Your situation"></div>
+<div id="meterBox" aria-live="polite"></div>
+<p style="margin:20px 0 0;font-weight:600">Does any of this apply to you?</p>
+<div class="flags" id="flags"></div>
+<div id="alertBox" aria-live="polite"></div>
+<p class="small" style="margin:16px 0 0">Creatine is generally well tolerated in healthy adults at usual doses. The most consistent side effect is water weight gain, and one large trial found more side effects of any kind than placebo. The meter is my reading of the studies, not a medical assessment. Ask a doctor or pharmacist about your own case.</p>
+</div>
+</section>
+
+<section id="studies" aria-labelledby="st-h">
+<style>
+.linkcard{display:block;text-decoration:none;color:inherit}
+.linkcard strong{font-family:var(--display);font-size:20px;display:block;margin-bottom:4px}
+</style>
+<h2 id="st-h" style="font-size:26px;margin-bottom:12px">3. Read the studies yourself</h2>
+<p style="margin:0 0 12px">Promising, early and worth watching. The studies are small, so nobody can recommend it yet. Larger trials are what would settle it.</p>
+<a class="card linkcard" href="https://claude.ai/artifact/VAoDY7JUiE94zCru3YzaZm" target="_blank" rel="noopener">
+<strong>Open the full study guide</strong>
+Every study with its link, a plain-language glossary, an eight-question checklist for judging any study, and a risk worksheet. <span style="color:var(--accent);font-weight:600">Open guide</span>
+</a>
+<p class="small" style="margin:12px 0 0">Information only, not medical advice. Creatine should never replace an antidepressant or therapy a clinician has prescribed.</p>
+</section>
+
+</main>
+<script>
+(function(){
+var Q=[
+{q:"A healthy 20-year-old takes creatine to sharpen their memory. What do the studies say?",
+ o:["It is clearly proven to help","Small gains in some studies, but reviews are mixed","It is proven to harm memory"],a:1,
+ why:"Some studies and reviews find small gains and others find none, and healthy young adults are where the evidence is weakest. Europe's food safety authority concluded in 2024 that a cause-and-effect link is not established, and the EU formally refused the label claim in 2026.",
+ l:"Read the EFSA opinion",u:"https://doi.org/10.2903/j.efsa.2024.9100"},
+{q:"Which group shows the clearest memory benefit?",
+ o:["Teenagers","Adults aged 18 to 30","Adults aged 66 to 76"],a:2,
+ why:"A big meta-analysis first reported a small benefit for everyone. After the authors fixed a double-counting error, the overall effect disappeared, but adults aged 66 to 76 still showed a significant benefit.",
+ l:"See the meta-analysis",u:"https://pubmed.ncbi.nlm.nih.gov/35984306/"},
+{q:"After a night without sleep, one big dose of creatine in lab trials…",
+ o:["Made test scores worse","Reduced the drop in performance","Did nothing at all"],a:1,
+ why:"Small trials found less decline on logic, speed and vigilance tests, up to 12% better. But the doses were roughly 14 to 25 g for a 70 kg person, about three to eight times the usual daily dose, and the tests were computer tasks, not exams.",
+ l:"See the 2026 trial",u:"https://pubmed.ncbi.nlm.nih.gov/42075005/"},
+{q:"Researchers combined 11 trials of creatine for symptoms of depression, often added to treatment. What did they find?",
+ o:["A large, clear benefit","A small average improvement, but the evidence is still very uncertain","Proof that it treats depression"],a:1,
+ why:"On average, people on creatine scored about 2.2 points better on a standard depression scale. Doctors usually look for about 3 points, so it falls just short, and certainty is rated very low. One trial of 52 women with depression, all taking the antidepressant escitalopram (Cipralex), was clearly positive. That makes it a signal worth testing in bigger trials, not a result to act on, and a few people in the research developed mania.",
+ l:"See the pooled analysis",u:"https://www.cambridge.org/core/product/32402D649A44771955050ED518B6E564"},
+{q:"True or false: creatine can replace antidepressants or therapy.",
+ o:["True","False"],a:1,
+ why:"No. The studies tested it only as an add-on, and the evidence is early. Never stop or swap a prescribed treatment without talking to your doctor.",
+ l:"See the add-on trial",u:"https://pubmed.ncbi.nlm.nih.gov/22864465/"}
+];
+/* Order: open with where the evidence is most encouraging, keep the safety question last. */
+Q=[Q[1],Q[2],Q[0],Q[3],Q[4]];
+var S=[
+{id:"muscle",t:"Gym and muscle",n:4,h:"Well proven",x:"This is the use creatine is known for. Strength and performance benefits are well established."},
+{id:"young",t:"Young and healthy, for memory",n:1,h:"Weak and mixed",x:"Some studies find small gains and others find none. Regulators say a benefit is not established."},
+{id:"older",t:"Over 65, for memory",n:2,h:"Small benefit in some studies",x:"Adults aged 66 to 76 are the group where a memory benefit held up best. Still modest, and mostly studied with short courses."},
+{id:"veg",t:"Vegetarian, for memory",n:1,h:"Mixed",x:"Vegetarians were thought to benefit more, but the largest trial found they did not benefit more than meat-eaters."},
+{id:"sleep",t:"Up all night",n:2,h:"Small lab studies",x:"Single large doses reduced the drop in test performance after about 21 hours awake. Small studies, big doses, no exam data. It does not replace sleep."},
+{id:"dep",t:"Low mood, as an add-on",n:1,h:"Very uncertain",x:"One positive trial and a small, very low certainty pooled effect. Only ever as an add-on, and only with a clinician's guidance."}
+];
+var L={
+muscle:[["Sports nutrition position statement (2017)","https://pubmed.ncbi.nlm.nih.gov/28615996/"],["Strength and training meta-analysis, adults under 50 (2024)","https://pubmed.ncbi.nlm.nih.gov/39519498/"],["Creatine with training in older adults (2014)","https://pubmed.ncbi.nlm.nih.gov/24576864/"]],
+young:[["Largest trial, 5 g a day for 6 weeks (2023)","https://pmc.ncbi.nlm.nih.gov/articles/PMC10647179"],["European food safety authority opinion (2024)","https://doi.org/10.2903/j.efsa.2024.9100"],["Memory meta-analysis in adults (2024)","https://pubmed.ncbi.nlm.nih.gov/39070254/"]],
+older:[["Memory meta-analysis, healthy people (2023)","https://pubmed.ncbi.nlm.nih.gov/35984306/"],["Memory meta-analysis in adults (2024)","https://pubmed.ncbi.nlm.nih.gov/39070254/"],["Brain health review (2023)","https://doi.org/10.1007/s40279-023-01870-9"]],
+veg:[["Largest trial, vegetarians and meat-eaters (2023)","https://pmc.ncbi.nlm.nih.gov/articles/PMC10647179"],["European food safety authority opinion (2024)","https://doi.org/10.2903/j.efsa.2024.9100"]],
+sleep:[["Single large dose, 21 hours awake (2024)","https://pubmed.ncbi.nlm.nih.gov/38418482/"],["Lower single dose, 29 volunteers (2026)","https://pubmed.ncbi.nlm.nih.gov/42075005/"],["Creatine and sleep loss with exercise (2006)","https://pubmed.ncbi.nlm.nih.gov/16416332/"]],
+dep:[["Creatine added to escitalopram, 52 women (2012)","https://pubmed.ncbi.nlm.nih.gov/22864465/"],["Pooled analysis of 11 trials (2025)","https://www.cambridge.org/core/product/32402D649A44771955050ED518B6E564"],["Review of mental health trials (2026)","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12823350/"]]
+};
+function studyLinks(id){var a=L[id]||[];if(!a.length)return"";return '<p class="mhead" style="font-size:16px;margin-top:16px">Studies behind this</p><ul class="slist">'+a.map(function(x){return '<li><a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+'</a></li>'}).join("")+'</ul>'}
+var F=[
+{id:"kid",t:"I have kidney disease or a kidney concern"},
+{id:"bip",t:"I have, or might have, bipolar disorder or a history of mania"},
+{id:"med",t:"I take prescription medicines or have a diagnosed condition"},
+{id:"preg",t:"I am pregnant, breastfeeding, or under 18"}
+];
+var st={i:0,picks:[],score:0,scen:null,flags:{}};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function save(){try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(function(){return st})}catch(e){}}
+
+function renderQ(){
+ var c=$("qcard");
+ if(st.i>=Q.length){
+  var m=st.score>=4?"You read the evidence well.":st.score>=2?"A good start. The guide has the details.":"Most people guess wrong here. That is the point.";
+  c.innerHTML='<div class="qmeta"><span>Done</span><span>5 of 5</span></div><div class="bar"><i style="width:100%"></i></div><p style="margin:0;color:var(--muted)">Your score</p><p class="score">'+st.score+' / '+Q.length+'</p><p style="margin:0">'+m+' Now check your own situation below.</p><p style="margin:12px 0 0;color:var(--muted)">The research is early, so nobody can promise it works. It is a hopeful area, and a hopeful, informed attitude toward your own health is worth having.</p><button class="ghost" id="again">Try again</button>';
+  $("again").onclick=function(){st.i=0;st.score=0;st.picks=[];save();renderQ()};
+  return;
+ }
+ var q=Q[st.i],p=st.picks[st.i],h='';
+ h+='<div class="qmeta"><span>Question '+(st.i+1)+' of '+Q.length+'</span><span>Score '+st.score+'</span></div>';
+ h+='<div class="bar"><i style="width:'+(st.i/Q.length*100)+'%"></i></div>';
+ h+='<p id="qtext">'+esc(q.q)+'</p><ul class="opts">';
+ q.o.forEach(function(o,k){
+  var cls="opt";if(p!==undefined){if(k===q.a)cls+=" right";else if(k===p)cls+=" wrong"}
+  h+='<li><button class="'+cls+'" data-k="'+k+'"'+(p!==undefined?" disabled":"")+'>'+esc(o)+'</button></li>';
+ });
+ h+='</ul>';
+ if(p!==undefined){
+  h+='<div class="why" role="status"><p><strong>'+(p===q.a?"Right.":"Not quite.")+'</strong> '+esc(q.why)+'</p><a href="'+q.u+'" target="_blank" rel="noopener">'+esc(q.l)+'</a></div>';
+  h+='<button class="next" id="next">'+(st.i===Q.length-1?"See my score":"Next question")+'</button>';
+ }
+ c.innerHTML=h;
+ c.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+  var k=+b.getAttribute("data-k");st.picks[st.i]=k;if(k===Q[st.i].a)st.score++;save();renderQ();
+  var n=$("next");if(n)n.focus();
+ }});
+ var n=$("next");if(n)n.onclick=function(){st.i++;save();renderQ()};
+}
+
+function renderChips(){
+ $("chips").innerHTML=S.map(function(s){return '<button class="chip" data-id="'+s.id+'" aria-pressed="'+(st.scen===s.id)+'">'+esc(s.t)+'</button>'}).join("");
+ $("chips").querySelectorAll(".chip").forEach(function(b){b.onclick=function(){st.scen=b.getAttribute("data-id");save();renderChips();renderMeter()}});
+}
+function renderMeter(){
+ var s=S.filter(function(x){return x.id===st.scen})[0],box=$("meterBox");
+ if(!s){box.innerHTML="";return}
+ var segs="";for(var i=1;i<=4;i++)segs+='<i class="'+(i<=s.n?"on":"")+'"></i>';
+ box.innerHTML='<div class="meter" role="img" aria-label="Evidence strength '+s.n+' out of 4">'+segs+'</div><p class="mhead">'+esc(s.h)+' ('+s.n+' of 4)</p><p class="mtext">'+esc(s.x)+'</p>'+studyLinks(s.id);
+}
+function renderFlags(){
+ $("flags").innerHTML=F.map(function(f){return '<label><input type="checkbox" data-id="'+f.id+'"'+(st.flags[f.id]?" checked":"")+'><span>'+esc(f.t)+'</span></label>'}).join("");
+ $("flags").querySelectorAll("input").forEach(function(c){c.onchange=function(){st.flags[c.getAttribute("data-id")]=c.checked;save();renderAlert()}});
+}
+function renderAlert(){
+ var any=!!(st.flags.kid||st.flags.bip||st.flags.preg),soft=!!st.flags.med&&!any;
+ $("alertBox").innerHTML=any?'<div class="alert">Talk to a doctor or pharmacist before trying creatine. Creatine can raise a blood marker (creatinine) without a real kidney change, and mania was reported in a few people in the depression research.</div>':(soft?'<div class="alert">Most of the time this is fine, but it is important to know your own risks. Mention it to your pharmacist or doctor before you start.</div>':"");
+}
+function boot(d){
+ if(d&&typeof d==="object"){st.i=d.i|0;st.picks=d.picks||[];st.score=d.score|0;st.scen=d.scen||null;st.flags=d.flags||{}}
+ renderQ();renderChips();renderMeter();renderFlags();renderAlert();
+}
+var h=window.claude&&window.claude.hot;
+if(h&&h.ready){h.ready(boot)}else{boot({})}
+})();
+</script>
+</body>
+</html>
