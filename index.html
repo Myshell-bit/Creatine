@@ -209,9 +209,9 @@ function renderQ(){
  c.innerHTML=h;
  c.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
   var k=+b.getAttribute("data-k");st.picks[st.i]=k;if(k===Q[st.i].a)st.score++;save();renderQ();
-  var n=$("next");if(n)n.focus();
+  var n=$("next");if(n)n.focus({preventScroll:true});
  }});
- var n=$("next");if(n)n.onclick=function(){st.i++;save();renderQ()};
+ var n=$("next");if(n)n.onclick=function(){st.i++;save();renderQ();$("quiz-h").scrollIntoView({block:"start"})};
 }
 
 function renderChips(){
